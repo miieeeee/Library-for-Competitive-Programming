@@ -62,6 +62,13 @@ struct BitSet {
     return *this;
   }
 
+  __attribute__((optimize("O3,unroll-loops"))) BitSet &operator|=(
+      const BitSet &r) {
+    assert(a.size() == r.a.size());
+    for (size_t i = 0; i < a.size(); i++) a[i] |= r.a[i];
+    return *this;
+  }
+
   __attribute__((optimize("O3,unroll-loops"))) int _Find_next(size_t i) const {
     ++i;
     if (i >= N) return N;
