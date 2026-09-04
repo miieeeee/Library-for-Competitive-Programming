@@ -232,7 +232,7 @@ void main2() {
     cin >> t >> m;
     modint::set_mod(m);
     const int K = 10010010;
-    Combination<modint> com(min(K, m-1));
+    Binom<modint> com(min(K, m-1));
     while(t--) {
         int n, k;
         cin >> n >> k;

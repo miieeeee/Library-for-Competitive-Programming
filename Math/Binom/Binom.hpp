@@ -2,9 +2,9 @@
 #include <vector>
 
 template <typename T>
-struct Combination {
+struct Binom {
     std::vector<T> fact, ifact;
-    Combination(int sz): fact(sz+1), ifact(sz+1) {
+    Binom(int sz): fact(sz+1), ifact(sz+1) {
         fact[0] = T(1);
         for(int i=0; i<sz; i++) {
             fact[i+1] = fact[i]*(i+1);

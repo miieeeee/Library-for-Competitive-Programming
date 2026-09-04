@@ -6,6 +6,6 @@ using namespace std;
 int main() {
     int n, t, m;
     cin >> n >> t >> m;
-    Combination comb(m);
+    Binom comb(m);
 
 }
