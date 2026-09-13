@@ -14,13 +14,13 @@ struct MontgomeryModInt64 {
     static u64 T128;  // 2^128 (mod MOD)
     
     // inner value
-    u64 val;
+    u64 _v;
     
     // constructor
-    MontgomeryModInt64() : val(0) { }
-    MontgomeryModInt64(long long v) : val(reduce((u128(v) + MOD) * T128)) { }
-    u64 get() const {
-        u64 res = reduce(val);
+    MontgomeryModInt64() : _v(0) { }
+    MontgomeryModInt64(long long v) : _v(reduce((u128(v) + MOD) * T128)) { }
+    u64 val() const {
+        u64 res = reduce(_v);
         return res >= MOD ? res - MOD : res;
     }
     
@@ -49,15 +49,15 @@ struct MontgomeryModInt64 {
     mint operator * (const mint &r) const { return mint(*this) *= r; }
     mint operator / (const mint &r) const { return mint(*this) /= r; }
     mint& operator += (const mint &r) {
-        if ((val += r.val) >= 2 * MOD) val -= 2 * MOD;
+        if ((_v += r._v) >= 2 * MOD) _v -= 2 * MOD;
         return *this;
     }
     mint& operator -= (const mint &r) {
-        if ((val += 2 * MOD - r.val) >= 2 * MOD) val -= 2 * MOD;
+        if ((_v += 2 * MOD - r._v) >= 2 * MOD) _v -= 2 * MOD;
         return *this;
     }
     mint& operator *= (const mint &r) {
-        val = reduce(u128(val) * r.val);
+        _v = reduce(u128(_v) * r._v);
         return *this;
     }
     mint& operator /= (const mint &r) {
@@ -77,10 +77,10 @@ struct MontgomeryModInt64 {
 
     // other operators
     bool operator == (const mint &r) const {
-        return (val >= MOD ? val - MOD : val) == (r.val >= MOD ? r.val - MOD : r.val);
+        return (_v >= MOD ? _v - MOD : _v) == (r._v >= MOD ? r._v - MOD : r._v);
     }
     bool operator != (const mint &r) const {
-        return (val >= MOD ? val - MOD : val) != (r.val >= MOD ? r.val - MOD : r.val);
+        return (_v >= MOD ? _v - MOD : _v) != (r._v >= MOD ? r._v - MOD : r._v);
     }
     friend std::istream& operator >> (std::istream &is, mint &x) {
         long long t;
@@ -89,7 +89,7 @@ struct MontgomeryModInt64 {
         return is;
     }
     friend std::ostream& operator << (std::ostream &os, const mint &x) {
-        return os << x.get();
+        return os << x.val();
     }
     friend mint modpow(const mint &r, long long n) {
         return r.pow(n);
