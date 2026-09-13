@@ -47,9 +47,15 @@ namespace internal {
     }
 }
 
-std::vector<long long> fast_factorize(long long n) {
-    auto ret = internal::factorize(n);
-    std::sort(ret.begin(), ret.end());
+std::vector<std::pair<long long, int>> fast_factorize(long long n) {
+    auto factors = internal::factorize(n);
+    std::sort(factors.begin(), factors.end());
+    std::vector<std::pair<long long, int>> ret;
+    for(auto p : factors) {
+        if(ret.empty() || ret.back().first != p) ret.push_back({p, 0});
+        ret.back().second++;
+    }
+    
     return ret;
 }
 

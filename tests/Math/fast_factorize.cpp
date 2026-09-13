@@ -9,8 +9,15 @@ int main() {
         long long a;
         io.read(a);
         auto ret = fast_factorize(a);
-        io.write<int>(ret.size(), ' ');
-        for(auto x : ret) io.write<long long>(x, ' ');
+        int sum = 0;
+        for(auto [x, c] : ret) sum += c;
+        io.write(sum, ' ');
+        for(auto [x, c] : ret) {
+            while(c--) {
+                io.write<long long>(x, ' ');
+            }
+        }
+
         io.write("\n");
     }
 } // https://judge.yosupo.jp/problem/factorize
