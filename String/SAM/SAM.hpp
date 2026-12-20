@@ -1,5 +1,6 @@
 #pragma once
 
+/// @brief 文字列に対して, 部分文字列すべて、またそれらのみを受理するオートマトンを作成する。頂点数・辺数・構築計算量すべてO(|S|)
 struct SuffixAutomaton {
     struct State {
         int suffix_link, sz;

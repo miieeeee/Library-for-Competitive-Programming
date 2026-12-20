@@ -49,7 +49,13 @@ struct RangeSet {
         if(it == st.begin() || prev(it)->second+m_open < x) return 0;
         return prev(it)->second-prev(it)->first+1-m_open;
     }
-    int size() { return st.size(); }
+    T size() {
+		T ret = 0;
+		for(auto [l, r] : st) {
+			ret += r-l + !m_open;
+		}
+		return ret;
+	}
     T mex(T base=T(0)) {
         auto it = st.lower_bound({base+1, base+1});
         if(it == st.begin() || prev(it)->second < base+m_open) return base;

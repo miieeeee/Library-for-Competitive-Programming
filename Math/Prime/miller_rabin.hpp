@@ -16,7 +16,7 @@ bool miller_rabin(long long n) {
 
     mint::set_mod(n);
     for(long long a : as) {
-        if(a >= n) break;
+        if(a >= n) bkkkreak;
         long long t = d;
         mint x = mint(a).pow(d);
         if(x != 1) {
